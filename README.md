@@ -9,6 +9,9 @@ out with its page breaks, headers, footers and table of contents, check it in th
 it as an HTML template (a ZIP with the page, its images and styles, and the output options) that a
 server-side job can fill in and convert with PD4ML.
 
+How the application is built, and how to build the same integration for another editor or another
+server platform, is described in [BUILDING.md](BUILDING.md).
+
 ## Setup
 
 Node.js 18 or newer and Java 8 or newer are needed.
@@ -67,6 +70,7 @@ otherExpressApp.use('/editor', createApp());  // or mounted in an app of yours
 | `bin/`, `scripts/`, `setup.cmd`, `setup.sh` | the command line and the setup |
 | `index.js` | the package entry |
 | `test/` | the tests |
+| `BUILDING.md` | how it is built: architecture, build order, pitfalls |
 
 Without a license PD4ML runs in evaluation mode and marks its output; set `PD4ML_LICENSE`.
 

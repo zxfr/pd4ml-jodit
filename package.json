@@ -45,6 +45,7 @@
     "setup.cmd",
     "setup.sh",
     "README.md",
+    "BUILDING.md",
     "LICENSE"
   ],
   "scripts": {
