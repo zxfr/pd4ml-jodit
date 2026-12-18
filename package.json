@@ -12,8 +12,16 @@
     "editor",
     "jodit-plugin"
   ],
-  "private": true,
+  "author": "PD4ML <support@pd4ml.com> (https://pd4ml.com)",
   "license": "MIT",
+  "homepage": "https://github.com/zxfr/pd4ml-jodit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zxfr/pd4ml-jodit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zxfr/pd4ml-jodit/issues"
+  },
   "main": "index.js",
   "bin": {
     "pd4ml-jodit": "bin/pd4ml-jodit.js"

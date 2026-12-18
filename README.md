@@ -6,7 +6,17 @@ is a Jodit plugin plus a small Node.js server that runs the conversions.
 
 ## Setup
 
-Node.js 18 or newer and Java 8 or newer are needed. Then, in the app's folder:
+Node.js 18 or newer and Java 8 or newer are needed.
+
+From npm, in a folder of yours:
+
+```
+npm install pd4ml-jodit
+npx pd4ml-jodit setup      # checks Java, downloads PD4ML, indexes the fonts, converts a test page
+npx pd4ml-jodit --open     # http://127.0.0.1:3000/
+```
+
+Or from a copy of the repository, in the app's folder:
 
 | | |
 |---|---|
