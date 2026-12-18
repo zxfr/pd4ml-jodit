@@ -251,3 +251,9 @@ npm test
 API tests over HTTP (formats, page setup, resource restriction, time limit) and a browser test of
 the plugin (toolbar, tags, options, convert, preview). The browser test needs Chrome or Edge
 (`CHROME_PATH`) and is skipped without one. Markdown needs PD4ML 4.2 or newer.
+
+## License
+
+The code of this repository is under the [MIT license](LICENSE). PD4ML itself is a commercial
+product with its own license (https://pd4ml.com); without one it runs in evaluation mode. Jodit is
+MIT-licensed.

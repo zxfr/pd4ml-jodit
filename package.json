@@ -13,7 +13,7 @@
     "jodit-plugin"
   ],
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "index.js",
   "bin": {
     "pd4ml-jodit": "bin/pd4ml-jodit.js"
@@ -34,7 +34,8 @@
     "index.js",
     "setup.cmd",
     "setup.sh",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "start": "node bin/pd4ml-jodit.js",
