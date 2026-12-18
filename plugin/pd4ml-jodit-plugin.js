@@ -156,7 +156,7 @@
       { name: 'scale', label: 'Scale, %', type: 'number', style: true, unit: '%', min: 1, max: 5000 },
       { name: 'left', label: 'Left, px', type: 'number', style: true, unit: 'px', min: -5000, max: 5000 },
       { name: 'top', label: 'Top, px', type: 'number', style: true, unit: 'px', min: -5000, max: 5000 },
-      { name: 'media', label: 'Shown', type: 'select', style: true, values: { 'screen, print': 'On screen and in print', print: 'In print only', screen: 'On screen only' } }
+      { name: 'media', label: 'Shown', type: 'select', style: true, values: { '': 'Default (screen and print)', 'screen, print': 'On screen and in print', print: 'In print only', screen: 'On screen only' } }
     ],
     footnote: [
       { name: 'nr', label: 'Number or mark', type: 'text', hint: 'empty: numbered automatically; a number also sets where the numbering goes on' },
