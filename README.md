@@ -4,6 +4,11 @@ An HTML editor ([Jodit](https://xdsoft.net/jodit/)) whose toolbar converts the d
 [PD4ML](https://pd4ml.com): PDF, PDF/A, PDF/UA, DOCX, RTF, Markdown and page images. The PD4ML part
 is a Jodit plugin plus a small Node.js server that runs the conversions.
 
+It is also a place to prepare PD4ML HTML templates for later automated conversions: lay a document
+out with its page breaks, headers, footers and table of contents, check it in the preview, and save
+it as an HTML template (a ZIP with the page, its images and styles, and the output options) that a
+server-side job can fill in and convert with PD4ML.
+
 ## Setup
 
 Node.js 18 or newer and Java 8 or newer are needed.
