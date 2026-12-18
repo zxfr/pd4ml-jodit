@@ -1,0 +1,369 @@
+/* PD4ML plugin for Jodit: how the PD4ML tags look in the editor, and the plugin's dialogs. */
+
+/* ---- the tags, in the editing area ---- */
+.jodit-wysiwyg pd4ml-page-break,
+.jodit-wysiwyg pd4ml-toc,
+.jodit-wysiwyg pd4ml-page-header,
+.jodit-wysiwyg pd4ml-page-footer,
+.jodit-wysiwyg pd4ml-watermark {
+  display: block;
+  position: relative;
+  margin: 14px 0;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+.jodit-wysiwyg pd4ml-page-break::before,
+.jodit-wysiwyg pd4ml-toc::before,
+.jodit-wysiwyg pd4ml-page-header::before,
+.jodit-wysiwyg pd4ml-page-footer::before,
+.jodit-wysiwyg pd4ml-watermark::before,
+.jodit-wysiwyg pd4ml-footnote::before {
+  font: 600 10px/1 system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #1a56a8;
+}
+
+.jodit-wysiwyg pd4ml-page-break {
+  height: 0;
+  border-top: 2px dashed #b9c4d4;
+  margin: 22px 0;
+  cursor: default;
+}
+
+.jodit-wysiwyg pd4ml-page-break::before {
+  content: "page break";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  background: #fff;
+  color: #66758c;
+}
+
+.jodit-wysiwyg pd4ml-toc {
+  padding: 10px 12px;
+  border: 1px dashed #b9c4d4;
+  border-radius: 4px;
+  background: #f6f8fb;
+  cursor: default;
+}
+
+.jodit-wysiwyg pd4ml-toc::before {
+  content: "table of contents - generated from the headings on conversion";
+  color: #66758c;
+}
+
+.jodit-wysiwyg pd4ml-page-header,
+.jodit-wysiwyg pd4ml-page-footer,
+.jodit-wysiwyg pd4ml-watermark {
+  padding: 18px 12px 8px;
+  border: 1px solid #c9d8ee;
+  border-left: 3px solid #1a56a8;
+  border-radius: 4px;
+  background: #f3f7fd;
+}
+
+.jodit-wysiwyg pd4ml-page-header::before,
+.jodit-wysiwyg pd4ml-page-footer::before,
+.jodit-wysiwyg pd4ml-watermark::before {
+  position: absolute;
+  top: 5px;
+  left: 12px;
+}
+
+.jodit-wysiwyg pd4ml-page-header::before { content: "page header (" attr(height) " px)"; }
+.jodit-wysiwyg pd4ml-page-footer::before { content: "page footer (" attr(height) " px)"; }
+/* height -1, or none: PD4ML makes it as high as its content */
+.jodit-wysiwyg pd4ml-page-header[height="-1"]::before,
+.jodit-wysiwyg pd4ml-page-header:not([height])::before { content: "page header (auto height)"; }
+.jodit-wysiwyg pd4ml-page-footer[height="-1"]::before,
+.jodit-wysiwyg pd4ml-page-footer:not([height])::before { content: "page footer (auto height)"; }
+.jodit-wysiwyg pd4ml-watermark::before { content: "watermark - pages " attr(scope); }
+
+/* the watermark's style attribute is PD4ML's (scale, opacity, left ...): not for the editor */
+.jodit-wysiwyg pd4ml-watermark {
+  scale: none !important;
+  opacity: 1 !important;
+  left: auto !important;
+  top: auto !important;
+  rotate: none !important;
+}
+
+/* the "..." of a tag: its options (the plugin opens the dialog on a click there) */
+.jodit-wysiwyg pd4ml-page-break::after,
+.jodit-wysiwyg pd4ml-toc::after,
+.jodit-wysiwyg pd4ml-page-header::after,
+.jodit-wysiwyg pd4ml-page-footer::after,
+.jodit-wysiwyg pd4ml-watermark::after,
+.jodit-wysiwyg pd4ml-footnote::after,
+.jodit-wysiwyg pd4ml-page-number::after {
+  /* three dots drawn as a background: centred whatever the font does with a "..." glyph */
+  --pd4ml-dot: radial-gradient(circle closest-side, #1a56a8 78%, transparent 100%);
+  --pd4ml-dot-gap: 5px;
+  content: "";
+  box-sizing: border-box;
+  width: 22px;
+  height: 16px;
+  border: 1px solid #b9c4d4;
+  border-radius: 3px;
+  background-color: #fff;
+  background-image: var(--pd4ml-dot), var(--pd4ml-dot), var(--pd4ml-dot);
+  background-repeat: no-repeat;
+  background-size: 3px 3px;
+  background-position: calc(50% - var(--pd4ml-dot-gap)) 50%, 50% 50%, calc(50% + var(--pd4ml-dot-gap)) 50%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.jodit-wysiwyg pd4ml-page-break::after,
+.jodit-wysiwyg pd4ml-toc::after,
+.jodit-wysiwyg pd4ml-page-header::after,
+.jodit-wysiwyg pd4ml-page-footer::after,
+.jodit-wysiwyg pd4ml-watermark::after {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+}
+
+.jodit-wysiwyg pd4ml-page-break::after {
+  top: -9px;
+  right: 0;
+}
+
+.jodit-wysiwyg pd4ml-footnote::after,
+.jodit-wysiwyg pd4ml-page-number::after {
+  display: inline-block;
+  width: 16px;
+  height: 13px;
+  margin-left: 3px;
+  --pd4ml-dot-gap: 4px;
+  background-size: 2px 2px;
+  vertical-align: -1px;
+}
+
+.jodit-wysiwyg pd4ml-page-break:hover::after,
+.jodit-wysiwyg pd4ml-toc:hover::after,
+.jodit-wysiwyg pd4ml-page-header:hover::after,
+.jodit-wysiwyg pd4ml-page-footer:hover::after,
+.jodit-wysiwyg pd4ml-watermark:hover::after,
+.jodit-wysiwyg pd4ml-footnote:hover::after,
+.jodit-wysiwyg pd4ml-page-number:hover::after {
+  border-color: #1a56a8;
+  background-color: #e8eef7;
+}
+
+.jodit-wysiwyg pd4ml-footnote {
+  padding: 0 4px;
+  border: 1px solid #e6d9a8;
+  border-radius: 3px;
+  background: #fff9e0;
+  font-size: .85em;
+}
+
+.jodit-wysiwyg pd4ml-footnote::before {
+  content: "footnote ";
+  color: #8a6d00;
+}
+
+.jodit-wysiwyg pd4ml-page-number::before {
+  content: "#page";
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #e8eef7;
+  color: #1a56a8;
+  font-size: .85em;
+}
+
+/* ---- toolbar lists ---- */
+.pd4ml-list-item {
+  white-space: nowrap;
+}
+
+/* ---- options dialog ---- */
+.pd4ml-options {
+  padding: 12px 16px;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #222;
+}
+
+.pd4ml-options fieldset {
+  margin: 0 0 14px;
+  padding: 8px 12px 10px;
+  border: 1px solid #dadde3;
+  border-radius: 4px;
+}
+
+.pd4ml-options legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.pd4ml-options__field {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 2px 10px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.pd4ml-options__field small {
+  grid-column: 2;
+  color: #66758c;
+  font-size: 12px;
+}
+
+/* the output options: two fields to a line, and less air - for a low window */
+.pd4ml-options--compact {
+  padding: 8px 14px 2px;
+}
+
+.pd4ml-options--compact fieldset {
+  margin: 0 0 8px;
+  padding: 2px 12px 6px;
+}
+
+.pd4ml-options--compact .pd4ml-options__field {
+  grid-template-columns: 96px 1fr;
+  margin: 4px 0;
+}
+
+.pd4ml-options--compact input[type="text"],
+.pd4ml-options--compact input[type="number"],
+.pd4ml-options--compact select,
+.pd4ml-options--compact textarea {
+  padding: 3px 6px;
+}
+
+.pd4ml-options__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 22px;
+  align-items: start;
+}
+
+.pd4ml-options__checks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0;
+}
+
+.pd4ml-options__checks label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pd4ml-options__note {
+  display: block;
+  color: #66758c;
+  font-size: 12px;
+}
+
+/* a narrow window: one field to a line again */
+@media (max-width: 680px) {
+  .pd4ml-options__cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* a number and its "auto" box */
+.pd4ml-options__auto {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.pd4ml-options__auto > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.pd4ml-options__auto input[type="number"]:disabled {
+  background: #f1f3f6;
+}
+
+.pd4ml-options__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.pd4ml-options input[type="text"],
+.pd4ml-options input[type="number"],
+.pd4ml-options select,
+.pd4ml-options textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 7px;
+  border: 1px solid #c3c8d0;
+  border-radius: 3px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+
+.pd4ml-options textarea {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.pd4ml-options__buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  /* with the dialog's own 8px: 16px to its right and bottom edges */
+  box-sizing: border-box;
+  padding: 0 8px 8px 0;
+}
+
+.pd4ml-options__button {
+  padding: 6px 16px;
+  border: 1px solid #c3c8d0;
+  border-radius: 3px;
+  background: #fff;
+  font: 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.pd4ml-options__button--primary {
+  border-color: #1a56a8;
+  background: #1a56a8;
+  color: #fff;
+}
+
+/* ---- preview dialog ---- */
+.pd4ml-preview {
+  padding: 16px;
+  background: #e9ecf1;
+  text-align: center;
+}
+
+.pd4ml-preview figure {
+  margin: 0 0 18px;
+}
+
+.pd4ml-preview img {
+  max-width: 100%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+}
+
+.pd4ml-preview figcaption,
+.pd4ml-preview__more {
+  margin-top: 6px;
+  font: 12px system-ui, sans-serif;
+  color: #556;
+}
+
+.pd4ml-options__button--danger {
+  margin-right: auto;
+  color: #b3261e;
+}

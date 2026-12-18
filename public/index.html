@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD4ML + Jodit: edit HTML, convert to PDF, DOCX, RTF</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/jodit/jodit.min.css">
+<link rel="stylesheet" href="/pd4ml-jodit-plugin.css">
+<style>
+  html, body { height: 100%; }
+  /* the page is as high as the window, and the editor fills it */
+  body { display: flex; flex-direction: column; margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #222; background: #f4f5f7; }
+  main { flex: 1 1 auto; min-height: 0; box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px; }
+</style>
+</head>
+<body>
+<main>
+<textarea id="editor">
+<h1>Quarterly report</h1>
+<p>This document is edited in <b>Jodit</b> and converted with <b>PD4ML</b>. The PD4ML tools are at the end of the
+toolbar: the PD4ML mark (a 4 in brackets) inserts PD4ML's own tags, the sliders are the output options, the page with an arrow up opens a saved
+template, the page with an arrow down converts the document to PDF (its list has DOCX, RTF, Markdown, PNG and the
+HTML template to save), and the page under a magnifying glass shows a preview.</p>
+<pd4ml-page-footer height="30">Page $[page] of $[total]</pd4ml-page-footer>
+<pd4ml-toc contenteditable="false"></pd4ml-toc>
+<h2>Summary</h2>
+<p>Revenue grew by 12% over the previous quarter<pd4ml-footnote>Unaudited figures.</pd4ml-footnote>.</p>
+<table style="border-collapse: collapse; width: 100%;">
+<tbody>
+<tr><th style="border: 1px solid #999; padding: 4px;">Region</th><th style="border: 1px solid #999; padding: 4px;">Q1</th><th style="border: 1px solid #999; padding: 4px;">Q2</th></tr>
+<tr><td style="border: 1px solid #999; padding: 4px;">North</td><td style="border: 1px solid #999; padding: 4px;">120</td><td style="border: 1px solid #999; padding: 4px;">134</td></tr>
+<tr><td style="border: 1px solid #999; padding: 4px;">South</td><td style="border: 1px solid #999; padding: 4px;">98</td><td style="border: 1px solid #999; padding: 4px;">110</td></tr>
+</tbody>
+</table>
+<pd4ml-page-break contenteditable="false"></pd4ml-page-break>
+<h2>Details</h2>
+<p>The second page starts after the page break above.</p>
+</textarea>
+</main>
+<script src="/vendor/jodit/jodit.min.js"></script>
+<script src="/pd4ml-jodit-plugin.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
