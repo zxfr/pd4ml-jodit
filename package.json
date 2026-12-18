@@ -1,7 +1,7 @@
 {
   "name": "pd4ml-jodit",
   "version": "0.1.0",
-  "description": "Jodit HTML editor with a PD4ML plugin: convert the edited document to PDF, PDF/A, DOCX, RTF, Markdown or page images, or prepare PD4ML HTML templates for later automated conversions",
+  "description": "Jodit editor plugin and server for PD4ML: convert HTML to PDF, DOCX, RTF or Markdown, and design HTML templates for automated conversion",
   "keywords": [
     "pd4ml",
     "jodit",
