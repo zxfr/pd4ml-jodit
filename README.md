@@ -48,7 +48,7 @@ npm start -- --port 8080 --open    # another port; opens the browser
 ### As a package
 
 `npm pack` makes `pd4ml-jodit-<version>.tgz`: the server, the plugin, the demo page, the setup and
-the example templates - no tests. Installed in another project (`npm install ./pd4ml-jodit-0.1.0.tgz`)
+the example templates - no tests. Installed in another project (`npm install ./pd4ml-jodit-0.1.1.tgz`)
 it gives:
 
 ```js
